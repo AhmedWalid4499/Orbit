@@ -41,5 +41,6 @@ Desktop widgets are a WidgetKit extension in `Widgets/` (SwiftPM can't build ext
 
 - Secrets live in one Keychain item (`Keychain` in `Services/Claude.swift`); never put keys in files.
 - Siri and Shortcuts: `Services/OrbitIntents.swift`. `scripts/build-app.sh` runs `appintentsmetadataprocessor` on SwiftPM's `.swiftconstvalues` to produce `Metadata.appintents`; without it the intents don't show up in Siri or Shortcuts.
+- Website: `docs/index.html`, `docs/pricing`, `docs/privacy` and `docs/terms` share `docs/assets/site.css` and `site.js`. Add `data-blur` to a heading for the letter-by-letter blur-in animation. `scripts/release.sh` stamps the version into `docs/index.html` (keep the `data-version` spans as they are).
 - Public card page: `docs/card/index.html`, served by GitHub Pages (main, /docs) and reading the Supabase `public_cards` table (`supabase/public_cards.sql`).
 - `ORBIT_SNAPSHOT_DIR=... ORBIT_SNAPSHOT_DEMO=1 build/Orbit.app/Contents/MacOS/Orbit` renders every tab to PNG with in-memory demo data and makes no network calls.

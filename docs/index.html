@@ -8,464 +8,215 @@
 <meta property="og:title" content="Joshu for Mac">
 <meta property="og:description" content="Your day, tasks, habits, money, reading and plans in one calm place, with an assistant that gets things done.">
 <meta property="og:image" content="https://ahmedwalid4499.github.io/Orbit/assets/today.jpg">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#d4d4d4">
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Nunito:wght@900&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --canvas: #ffffff; --card: #f2f2f2; --line: #e6e6e6;
-    --ink: #111111; --ink2: #55555c; --ink3: #8a8a92; --inverse: #111111; --on-inverse: #ffffff;
-    --sticker-ink: #111111;
-    --lime: #e6ff1f; --pink: #f7c2ec; --orange: #edaa2f; --purple: #b58cf7; --cyan: #27d3f6; --mint: #8eedbf; --peach: #ffc6a3;
-    --shadow: 0 30px 80px -20px rgba(17, 17, 17, .25), 0 10px 30px -10px rgba(17, 17, 17, .12);
-    --display: "Fraunces", Georgia, serif;
-    --ui: "Inter", system-ui, -apple-system, sans-serif;
-    --logo: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --canvas: #111113; --card: #1e1e21; --line: #2c2c30; --ink: #f4f4f5; --ink2: #b4b4bb; --ink3: #85858d;
-            --inverse: #f4f4f5; --on-inverse: #111111;
-            --shadow: 0 30px 80px -20px rgba(0, 0, 0, .7), 0 10px 30px -10px rgba(0, 0, 0, .5); }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  html, body { overflow-x: clip; }
-  body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--ui); font-size: 17px; line-height: 1.55;
-         -webkit-font-smoothing: antialiased; }
-  img { max-width: 100%; height: auto; display: block; }
-  a { color: inherit; }
-  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
-
-  /* Logo: "joshu" with the orb as its full stop */
-  .logo { font-family: var(--logo); font-weight: 900; letter-spacing: -.04em; font-size: 30px; text-decoration: none; display: inline-flex; align-items: baseline; }
-  .logo i { width: 9px; height: 9px; border-radius: 50%; margin-left: 2px; display: inline-block;
-            background: conic-gradient(from 30deg, #c6f432, #3ddc97, #22d3ee, #8b7cf6, #f472b6, #c6f432); }
-
-  /* Buttons */
-  .btn { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; text-decoration: none; border-radius: 999px;
-         padding: 14px 24px; border: 0; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; white-space: nowrap; }
-  .btn:hover { transform: translateY(-1px); }
-  .btn.primary { background: var(--inverse); color: var(--on-inverse); box-shadow: 0 10px 24px -10px rgba(17,17,17,.5); }
-  .btn.soft { background: var(--card); color: var(--ink); }
-  .btn.small { padding: 10px 18px; font-size: 14px; }
-  .btn svg { width: 18px; height: 18px; flex: none; }
-  .android-h { margin: 30px 0 4px; font-size: 18px; }
-  .final .btn + .btn { margin-left: 10px; }
-  @media (max-width: 520px) { .final .btn + .btn { margin: 10px 0 0; } }
-
-  /* Nav */
-  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--canvas) 85%, transparent); backdrop-filter: saturate(1.6) blur(14px);
-        -webkit-backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
-  nav.scrolled { border-color: var(--line); }
-  nav .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
-  nav .links { display: flex; gap: 24px; margin-left: auto; font-size: 15px; font-weight: 500; }
-  nav .links a { text-decoration: none; color: var(--ink2); }
-  nav .links a:hover { color: var(--ink); }
-  @media (max-width: 640px) { nav .wrap { gap: 12px; } nav .logo { font-size: 26px; } }
-  @media (max-width: 440px) { nav .btn.small { margin-left: auto; } }
-
-  /* Hero */
-  .hero { padding: 72px 0 40px; text-align: center; position: relative; overflow: hidden; }
-  .orbit-mark { position: relative; width: 340px; height: 170px; margin: 0 auto 8px; }
-  .orbit-mark .word { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--logo); font-weight: 900;
-                      font-size: 104px; letter-spacing: -.05em; line-height: 1; z-index: 2; }
-  .orbit-mark .dot { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; z-index: 3;
-                     background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.7), rgba(255,255,255,0) 58%),
-                                 conic-gradient(from 30deg, #c6f432, #3ddc97, #22d3ee, #8b7cf6, #f472b6, #c6f432);
-                     box-shadow: 0 6px 18px -4px rgba(139,124,246,.6); will-change: transform; transform-origin: 50% 100%; opacity: 0; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
-  h1 { font-family: var(--display); font-weight: 700; font-size: clamp(42px, 7vw, 80px); line-height: 1.02; letter-spacing: -.02em; margin: 12px auto 18px; max-width: 900px; }
-  .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--ink2); max-width: 680px; margin: 0 auto 32px; }
-  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .fine { font-size: 13.5px; color: var(--ink3); margin-top: 14px; }
-  .fine a { color: var(--ink2); }
-
-  .shot-stage { position: relative; margin: 56px auto 0; max-width: 1100px; }
-  /* The iPhone stands in front of the Mac window, bottom right, so both apps show at once. */
-  .shot-stage .hero-phone { position: absolute; width: 21%; min-width: 120px; right: -3%; bottom: -6%; padding: 7px; border-radius: 34px; }
-  .shot-stage .hero-phone .screen { border-radius: 28px; }
-  @media (max-width: 640px) { .shot-stage .hero-phone { width: 30%; right: -2%; padding: 5px; border-radius: 24px; } .shot-stage .hero-phone .screen { border-radius: 20px; } }
-  .window { border-radius: 16px; overflow: hidden; background: var(--canvas); box-shadow: var(--shadow); border: 1px solid var(--line); position: relative; }
-  .window .bar { height: 30px; display: flex; gap: 7px; align-items: center; padding: 0 12px; background: var(--card); border-bottom: 1px solid var(--line); }
-  .window .bar span { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
-  .window .bar span:nth-child(2) { background: #febc2e; } .window .bar span:nth-child(3) { background: #28c840; }
-
-  /* Works with */
-  .works { padding: 56px 0 24px; text-align: center; }
-  .works p { font-size: 14px; color: var(--ink3); margin: 0 0 14px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-  .chip { background: var(--card); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500; }
-
-  /* Feature rows */
-  section.feature { padding: 88px 0; }
-  .row { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
-  .row.flip { grid-template-columns: 7fr 5fr; }
-  .row.flip .text { order: 2; }
-  .tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--sticker-ink); }
-  h2 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 4.4vw, 50px); line-height: 1.06; letter-spacing: -.015em; margin: 16px 0 16px; }
-  .text p { color: var(--ink2); margin: 0 0 18px; }
-  ul.points { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  ul.points li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; color: var(--ink2); font-size: 16px; }
-  ul.points li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--dot, var(--lime)); margin-top: 8px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--dot, var(--lime)) 30%, transparent); }
-  ul.points b { color: var(--ink); font-weight: 600; }
-  .pair { position: relative; }
-  .narrow { max-width: 460px; margin-inline: auto; }
-  .pair { padding-bottom: 14%; }
-  .pair .window + .window { position: absolute; width: 58%; right: 0; bottom: 0; }
-  @media (max-width: 960px) {
-    .row, .row.flip { grid-template-columns: 1fr; gap: 36px; }
-    .row.flip .text { order: 0; }
-    section.feature { padding: 64px 0; }
-    .pair { padding-bottom: 0; }
-    .pair .window + .window { position: relative; width: 100%; right: 0; bottom: 0; margin-top: 16px; }
-  }
-
-  /* Band */
-  .band { background: var(--inverse); color: var(--on-inverse); border-radius: 36px; padding: 72px 56px; margin: 40px auto; }
-  .band h2 { margin-top: 10px; }
-  .band .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
-  .band .cell { background: color-mix(in srgb, var(--on-inverse) 7%, transparent); border-radius: 22px; padding: 22px; }
-  .band .cell h3 { margin: 12px 0 6px; font-size: 18px; }
-  .band .cell p { margin: 0; font-size: 15px; opacity: .75; }
-  .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #111; }
-  .ico svg { width: 20px; height: 20px; }
-  @media (max-width: 960px) { .band { padding: 48px 24px; border-radius: 28px; } .band .grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { .band .grid { grid-template-columns: 1fr; } }
-
-  /* More features grid */
-  .more { padding: 88px 0; }
-  .more .head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
-  .more .head p { color: var(--ink2); }
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .tile { background: var(--card); border-radius: 24px; padding: 24px; }
-  .tile h3 { margin: 14px 0 6px; font-size: 18px; }
-  .tile p { margin: 0; color: var(--ink2); font-size: 15px; }
-  .tile.img { padding: 0; overflow: hidden; grid-column: span 2; display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; }
-  .tile.img .t { padding: 28px; }
-  .tile.img img { height: 100%; object-fit: cover; object-position: left top; }
-  @media (max-width: 960px) { .tiles { grid-template-columns: 1fr 1fr; } .tile.img { grid-column: span 2; } }
-  @media (max-width: 600px) { .tiles { grid-template-columns: 1fr; } .tile.img { grid-column: auto; grid-template-columns: 1fr; } }
-
-  /* iPhone */
-  .iphone-sec { padding: 96px 0; position: relative; }
-  .iphone-sec .row { grid-template-columns: 6fr 5fr; }
-  .soon { background: var(--lime); color: var(--sticker-ink); }
-  .devices { position: relative; display: flex; justify-content: center; align-items: center; padding: 20px 0; min-height: 600px; }
-  .phone { width: 270px; flex: none; border-radius: 46px; background: #0d0d0f; padding: 10px; box-shadow: 0 0 0 1.5px #3a3a40, var(--shadow); position: relative; z-index: 2; }
-  .phone .screen { border-radius: 37px; overflow: hidden; background: #fff; }
-  .phone .screen img { width: 100%; }
-  .phone.side { position: absolute; width: 225px; z-index: 1; top: 50%; opacity: .96; }
-  .phone.side.left { left: 0; transform: translateY(-50%) rotate(-7deg); }
-  .phone.side.right { right: 0; transform: translateY(-50%) rotate(7deg); }
-  @media (max-width: 960px) { .iphone-sec .row { grid-template-columns: 1fr; } }
-  @media (max-width: 1100px) and (min-width: 961px) { .phone.side { display: none; } }
-  @media (max-width: 560px) { .phone.side { display: none; } .devices { min-height: 0; } }
-
-  /* Privacy + install */
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 24px 0 88px; }
-  .panel { border-radius: 30px; padding: 40px; }
-  .panel h2 { font-size: clamp(28px, 3.4vw, 40px); margin-top: 0; }
-  .panel p { color: var(--ink2); }
-  .p-privacy { background: var(--card); }
-  .p-install { background: var(--lime); color: var(--sticker-ink); }
-  .p-install p, .p-install li { color: #2b2b2f; }
-  ol.steps { list-style: none; padding: 0; margin: 0 0 26px; counter-reset: s; display: grid; gap: 14px; }
-  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; font-size: 16px; }
-  ol.steps li::before { content: counter(s); width: 30px; height: 30px; border-radius: 50%; background: #111; color: var(--lime); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
-  .p-install .btn.primary { background: #111; color: #fff; }
-  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } .panel { padding: 30px 24px; } }
-
-  /* FAQ */
-  .faq { padding: 24px 0 96px; max-width: 820px; }
-  .faq h2 { text-align: center; margin-bottom: 30px; }
-  details { border-top: 1px solid var(--line); padding: 20px 4px; }
-  details:last-of-type { border-bottom: 1px solid var(--line); }
-  summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--ink3); transition: transform .2s; }
-  details[open] summary::after { transform: rotate(45deg); }
-  details p { color: var(--ink2); margin: 12px 0 0; }
-
-  /* Final CTA + footer */
-  .final { text-align: center; padding: 80px 0 100px; }
-  .final h2 { font-size: clamp(36px, 5vw, 60px); margin-bottom: 26px; }
-  footer { border-top: 1px solid var(--line); padding: 30px 0 44px; font-size: 14px; color: var(--ink3); }
-  footer .wrap { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
-  footer .logo { font-size: 22px; color: var(--ink); }
-  footer nav { all: unset; display: flex; gap: 18px; margin-left: auto; flex-wrap: wrap; }
-  footer a { color: var(--ink2); text-decoration: none; }
-  footer a:hover { color: var(--ink); }
-
-  @media (max-width: 720px) {
-    nav .links { display: none; }
-    nav .btn { margin-left: auto; }
-    .hero { padding-top: 44px; }
-    .orbit-mark { width: 260px; height: 130px; }
-    .orbit-mark .word { font-size: 78px; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sun" viewBox="0 0 100 100"><path fill="currentColor" d="M0 0h100v100H0z"/><circle cx="50" cy="50" r="15" fill="var(--cut)"/><path stroke="var(--cut)" stroke-width="9" d="M50 11v16M50 73v16M11 50h16M73 50h16M22.4 22.4l11.4 11.4M66.2 66.2l11.4 11.4M22.4 77.6l11.4-11.4M66.2 33.8l11.4-11.4"/></symbol>
+  <symbol id="habits" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="24.500" cy="24.500" r="24.500"/><circle cx="75.500" cy="24.500" r="24.500"/><circle cx="24.500" cy="75.500" r="24.500"/><circle cx="75.500" cy="75.500" r="24.500"/></g><path d="M64 76l8 8 15-17" fill="none" stroke="var(--cut)" stroke-width="7"/></symbol>
+  <symbol id="done" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0l29 10 18 24 0 32-18 24-29 10-29-10L3 66V34l18-24z"/><path d="M27 51l16 17 31-35" fill="none" stroke="var(--cut)" stroke-width="13"/></symbol>
+  <symbol id="moon" viewBox="0 0 100 100"><path fill="currentColor" d="M0 0h100v100H0z"/><path fill="var(--cut)" d="M58 16a35 35 0 1 0 26 47A29 29 0 0 1 58 16z"/></symbol>
+  <symbol id="bars" viewBox="0 0 100 100"><path fill="currentColor" d="M0 0h100v100H0z"/><path fill="var(--cut)" d="M18 58h16v24H18zM42 40h16v42H42zM66 18h16v64H66z"/></symbol>
+  <symbol id="book" viewBox="0 0 100 100"><path fill="currentColor" d="M0 0h100v100H0z"/><path fill="var(--cut)" d="M16 24l30 10v48L16 72zM84 24L54 34v48l30-10z"/></symbol>
+</svg>
 
-<nav id="nav">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Joshu home"><img src="assets/icon.png" alt="" width="28" height="28" style="vertical-align:-6px;margin-right:8px;border-radius:7px">joshu<i></i></a>
-    <div class="links">
-      <a href="#features">Features</a>
-      <a href="#iphone">iPhone</a>
-      <a href="pricing/">Pricing</a>
-      <a href="#install">Install</a>
-      <a href="#faq">FAQ</a>
-    </div>
-    <a class="btn primary small" href="/download/Joshu.dmg" data-download>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
-      Download
-    </a>
-  </div>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#top">joshu.</a>
+  <a class="wide" href="#features">Features</a>
+  <a class="wide" href="#iphone">iPhone</a>
+  <a href="pricing/">Pricing</a>
+  <a class="wide" href="#faq">FAQ</a>
+  <a href="/download/Joshu.dmg" data-download>Download</a>
 </nav>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="orbit-mark" aria-hidden="true">
-      <span class="word"><span id="word-text">joshu</span></span>
-      <span class="dot" id="dot"></span>
+<header class="hero">
+  <div class="stage">
+    <h1 data-blur aria-label="Your whole life in one calm place.">
+      <span class="line w">Your <svg class="glyph lime" aria-hidden="true"><use href="#sun"/></svg> whole<span class="label" style="right:calc(100% + 18px);bottom:.1em;text-align:right">Tasks &amp;<br> calendar</span><span class="label" style="right:0;bottom:calc(100% + 4px)">Habits &amp; journal</span></span>
+      <span class="line w">life <svg class="glyph" aria-hidden="true"><use href="#habits"/></svg> in one</span>
+      <span class="line">calm <svg class="glyph" aria-hidden="true"><use href="#done"/></svg> place<i class="orb"></i><span class="label" style="right:calc(100% + 18px);top:.12em;text-align:right">Money &amp;<br> budgets</span><span class="label" style="right:.4em;top:calc(100% - 2px)">Books &amp; trips</span></span>
+    </h1>
+    <div class="btns">
+      <a class="btn primary" href="/download/Joshu.dmg" data-download>Download for Mac <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v13m0 0-6-6m6 6 6-6M4 21h16"/></svg></a>
+      <a class="btn soft" href="/download/Joshu.apk" data-android>Download for Android <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v13m0 0-6-6m6 6 6-6M4 21h16"/></svg></a>
     </div>
-    <span class="eyebrow">For Mac and Android · iPhone coming soon</span>
-    <h1>Your whole life, in one calm place.</h1>
-    <p class="lede">Joshu brings your day, tasks, habits, money, reading and plans together on your Mac, with an assistant that doesn't just talk: it gets things done.</p>
-    <div class="cta">
-      <a class="btn primary" href="/download/Joshu.dmg" data-download>
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
-        Download for Mac
-      </a>
-      <a class="btn soft" href="/download/Joshu.apk" data-android>
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.64.64 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-        Download for Android
-      </a>
-    </div>
-    <p class="fine"><span data-version>Free · Version 1.55.3</span> · macOS 15 or later on Apple silicon · Android 6 or later</p>
-
-    <div class="shot-stage">
-      <div class="window"><div class="bar"><span></span><span></span><span></span></div>
-        <img src="assets/today.jpg" width="2880" height="1800" alt="Joshu's Today screen: a summary of your day, your top 3, habits, inbox, morning brief and agenda.">
-      </div>
-      <div class="phone hero-phone"><div class="screen"><img src="assets/phone-today.jpg" width="690" height="1500" alt="The same day in Joshu for iPhone: weather, your top 3 and the morning brief."></div></div>
-    </div>
+  </div>
+  <div class="hero-foot">
+    <p>Joshu brings your day, tasks, habits, money, reading and plans together, with an assistant that doesn't just talk: it gets things done.</p>
+    <p class="fine"><span data-version>Free · Version 1.55.3</span><br>macOS 15 or later on Apple silicon, Android 6 or later.<br>iPhone coming soon.</p>
   </div>
 </header>
 
-<section class="works">
-  <div class="wrap">
-    <p>Works with what you already use</p>
-    <div class="chips">
-      <span class="chip">Apple Calendar</span><span class="chip">Reminders</span><span class="chip">Gmail</span><span class="chip">Google Calendar</span>
-      <span class="chip">Goodreads</span><span class="chip">Kindle</span><span class="chip">Apple Books</span>
-      <span class="chip">Siri &amp; Shortcuts</span><span class="chip">Your bank's statements</span>
+<section class="panels" id="features">
+  <a class="panel full" style="--c:var(--lime)" href="#assistant">
+    <svg class="glyph" aria-hidden="true"><use href="#done"/></svg>
+    <div class="swap">
+      <h2 class="title" data-blur>Your assistant</h2>
+      <div><h3 class="sub">Ask anything. It actually does it.</h3><p>Talk to it like a friend who knows your calendar, tasks, money and books. It sets things up for you, and every change has an Undo.</p></div>
+    </div>
+  </a>
+  <a class="panel " style="--c:var(--white)" href="#plan">
+    <svg class="glyph" aria-hidden="true"><use href="#moon"/></svg>
+    <div class="swap">
+      <h2 class="title" data-blur>Plan tomorrow</h2>
+      <div><h3 class="sub">End the day with a plan, not a pile.</h3><p>Each evening, Joshu helps you clear what's left and pick tomorrow's top three. Say how tomorrow looks, and the assistant moves things around and saves your plan.</p></div>
+    </div>
+  </a>
+  <a class="panel " style="--c:var(--grey)" href="#money">
+    <svg class="glyph" aria-hidden="true"><use href="#bars"/></svg>
+    <div class="swap">
+      <h2 class="title" data-blur>Money</h2>
+      <div><h3 class="sub">Know where it goes, without typing it in.</h3><p>Receipts from your email become expenses by themselves, bank statements import in one go, and a money coach helps you keep more of it.</p></div>
+    </div>
+  </a>
+  <a class="panel full" style="--c:var(--black);--f:var(--white)" href="#reading">
+    <svg class="glyph" aria-hidden="true"><use href="#book"/></svg>
+    <div class="swap">
+      <h2 class="title" data-blur>Reading &amp; trips</h2>
+      <div><h3 class="sub">Every book you've read, and everywhere you want to go.</h3><p>Your library from Goodreads, Kindle and Apple Books, next to a bucket list that turns travel dreams into trips.</p></div>
+    </div>
+  </a>
+</section>
+
+<section class="shots-head">
+  <h2 class="big" data-blur><span class="w">One app for</span> <span class="w">the things</span> <svg class="glyph" aria-hidden="true"><use href="#habits"/></svg> you keep <svg class="glyph lime" aria-hidden="true"><use href="#sun"/></svg> track of.</h2>
+  <div class="cols" style="margin-top:56px">
+    <p>Calendar, tasks, notes, money and insights live next to each other, so Joshu sees the whole picture.</p>
+    <div>
+      <p class="fine">Works with what you already use</p>
+      <ul class="tags">
+        <li>Apple Calendar</li><li>Reminders</li><li>Gmail</li><li>Google Calendar</li><li>Goodreads</li><li>Kindle</li><li>Apple Books</li><li>Siri &amp; Shortcuts</li><li>Your bank's statements</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="feature" id="features">
-  <div class="wrap row">
-    <div class="text">
-      <span class="tag" style="background:var(--lime)">✦ Your assistant</span>
-      <h2>Ask anything. It actually does it.</h2>
-      <p>Talk to Joshu's assistant like a friend who knows your calendar, tasks, money and books. It sets things up for you, and every change has an Undo.</p>
-      <ul class="points">
-        <li><span><b>Acts for you.</b> “Remind me to call mom tomorrow at 6” becomes a task. “Help me read more” becomes a habit.</span></li>
-        <li><span><b>Send it files.</b> Drop in a PDF, photo or Word document. It reads the bill, ticket or letter and adds the dates and to-dos.</span></li>
-        <li><span><b>Talk out loud.</b> Tap the mic, hear replies, and keep the conversation going hands-free.</span></li>
-        <li><span><b>Knows the world.</b> Finds food and places near you, checks prices and reviews, and tells you what to wear from the forecast.</span></li>
-      </ul>
-    </div>
-    <div class="window narrow"><div class="bar"><span></span><span></span><span></span></div>
-      <img src="assets/assistant.jpg" width="878" height="1100" loading="lazy" alt="The assistant finding a restaurant nearby, saving it, and suggesting what to wear tonight.">
-    </div>
-  </div>
-</section>
-
-<section class="feature">
-  <div class="wrap row flip">
-    <div class="text">
-      <span class="tag" style="background:var(--pink)">☾ Plan tomorrow</span>
-      <h2>End the day with a plan, not a pile.</h2>
-      <p>Each evening, Joshu helps you clear what's left and pick tomorrow's top three. Just say how tomorrow looks, and the assistant moves things around, adds tasks and saves your plan.</p>
-      <ul class="points" style="--dot:var(--pink)">
-        <li><span><b>Your top 3</b> waits at the top of Today in the morning, and the morning brief starts from it.</span></li>
-        <li><span><b>Focus timer</b> for 15, 25 or 50 minutes on any task, counting down in the menu bar.</span></li>
-        <li><span><b>Morning brief</b> with a headline for your day, three focus items and a heads-up.</span></li>
-      </ul>
-    </div>
-    <div class="window"><div class="bar"><span></span><span></span><span></span></div>
+<section class="shots">
+  <div>
+    <figure tabindex="0">
+      <img src="assets/today.jpg" width="2880" height="1800" loading="lazy" alt="Joshu's Today screen: a summary of your day, your top 3, habits, inbox, morning brief and agenda.">
+      <figcaption><h3>Today</h3><p class="kinds">Morning brief, top 3, agenda</p><p>Your top 3 waits at the top in the morning, and the brief starts from it: a headline for your day, three focus items and a heads-up.</p></figcaption>
+    </figure>
+    <figure tabindex="0" id="plan">
       <img src="assets/plan-tomorrow.jpg" width="2080" height="1440" loading="lazy" alt="Plan tomorrow: chat with the assistant on the left, leftovers, tomorrow's calendar and your top 3 on the right.">
-    </div>
-  </div>
-</section>
-
-<section class="feature">
-  <div class="wrap row">
-    <div class="text">
-      <span class="tag" style="background:var(--cyan)">◎ Money</span>
-      <h2>Know where your money goes, without typing it in.</h2>
-      <p>Joshu fills in your spending for you and helps you keep more of it.</p>
-      <ul class="points" style="--dot:var(--cyan)">
-        <li><span><b>Receipts from email</b> become expenses by themselves, in any currency.</span></li>
-        <li><span><b>Bank statements</b> (CSV or PDF) import in one go, with duplicates skipped.</span></li>
-        <li><span><b>Subscriptions</b> with monthly and yearly totals, price-rise alerts and a nudge before a free trial starts charging.</span></li>
-        <li><span><b>Budgets per category</b> and a money coach with savings tips based on your real spending.</span></li>
-      </ul>
-    </div>
-    <div class="pair">
-      <div class="window"><div class="bar"><span></span><span></span><span></span></div>
-        <img src="assets/money.jpg" width="2880" height="1800" loading="lazy" alt="Money overview with left to spend, spending, income and the money coach's tips.">
-      </div>
-      <div class="window"><div class="bar"><span></span><span></span><span></span></div>
-        <img src="assets/money-subscriptions.jpg" width="2880" height="1800" loading="lazy" alt="Subscriptions with monthly and yearly totals, a free trial ending and a price increase.">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="feature">
-  <div class="wrap row flip">
-    <div class="text">
-      <span class="tag" style="background:var(--purple)">📖 Reading</span>
-      <h2>Every book you've read, and the next one.</h2>
-      <p>Bring in your library from Goodreads, Kindle and Apple Books, set a yearly goal, and time your reading sessions to build a streak.</p>
-      <ul class="points" style="--dot:var(--purple)">
-        <li><span><b>Kindle highlights</b> and notes, searchable in one place.</span></li>
-        <li><span><b>Recommendations</b> from the assistant, added straight to your To read shelf.</span></li>
-      </ul>
-    </div>
-    <div class="window"><div class="bar"><span></span><span></span><span></span></div>
+      <figcaption><h3>Plan tomorrow</h3><p class="kinds">Evening chat, focus timer</p><p>Clear what's left, pick your top three and let the assistant shuffle the rest. Then run a focus timer for 15, 25 or 50 minutes, counting down in the menu bar.</p></figcaption>
+    </figure>
+    <figure tabindex="0" id="money">
+      <img src="assets/money.jpg" width="2880" height="1800" loading="lazy" alt="Money overview with left to spend, spending, income and the money coach's tips.">
+      <figcaption><h3>Money</h3><p class="kinds">Receipts, statements, budgets</p><p>Receipts from email become expenses in any currency. Bank statements (CSV or PDF) import with duplicates skipped. Budgets per category, and savings tips based on what you spend.</p></figcaption>
+    </figure>
+    <figure tabindex="0" id="reading">
       <img src="assets/reading.jpg" width="2880" height="1800" loading="lazy" alt="The Reading tab with a yearly goal, books in progress and the whole library.">
-    </div>
+      <figcaption><h3>Reading</h3><p class="kinds">Goodreads, Kindle, Apple Books</p><p>Set a yearly goal and time your sessions to build a streak. Kindle highlights are searchable in one place, and recommendations go straight to your To read shelf.</p></figcaption>
+    </figure>
+    <figure tabindex="0">
+      <img src="assets/calendar.jpg" width="2880" height="1800" loading="lazy" alt="Month calendar with events from several calendars.">
+      <figcaption><h3>Calendar &amp; tasks</h3><p class="kinds">Apple, Google, iCloud, Outlook</p><p>All your calendars next to Joshu's own events, with tasks and Apple Reminders.</p></figcaption>
+    </figure>
+  </div>
+  <div>
+    <figure tabindex="0" id="assistant">
+      <img src="assets/assistant.jpg" width="878" height="1100" loading="lazy" alt="The assistant finding a restaurant nearby, saving it, and suggesting what to wear tonight.">
+      <figcaption><h3>Your assistant</h3><p class="kinds">Type, talk, or send it files</p><p>“Remind me to call mom tomorrow at 6” becomes a task. Drop in a PDF or photo and it adds the dates and to-dos. Tap the mic and keep talking hands-free. It finds food and places near you, checks prices and reviews, and tells you what to wear from the forecast.</p></figcaption>
+    </figure>
+    <figure tabindex="0">
+      <img src="assets/money-subscriptions.jpg" width="2880" height="1800" loading="lazy" alt="Subscriptions with monthly and yearly totals, a free trial ending and a price increase.">
+      <figcaption><h3>Subscriptions</h3><p class="kinds">Totals, price rises, free trials</p><p>Monthly and yearly totals, price-rise alerts and a nudge before a free trial starts charging.</p></figcaption>
+    </figure>
+    <figure tabindex="0">
+      <img src="assets/bucket.jpg" width="2880" height="1800" loading="lazy" alt="Bucket list with a trip to Lisbon, a booking found in email and dreams by category.">
+      <figcaption><h3>Bucket list</h3><p class="kinds">Countdowns, places to go</p><p>Countdowns to the things you're looking forward to, and a map of the places you want to try.</p></figcaption>
+    </figure>
+    <figure tabindex="0">
+      <img src="assets/trip.jpg" width="1640" height="1440" loading="lazy" alt="A trip with flight and hotel bookings, a budget and a packing list.">
+      <figcaption><h3>Trips</h3><p class="kinds">Bookings, budget, packing</p><p>Flights and hotels from your email are filed under the right trip. Packing reminders arrive the evening before, and a heads-up three hours before each flight.</p></figcaption>
+    </figure>
+    <figure tabindex="0">
+      <img src="assets/insights.jpg" width="2880" height="1800" loading="lazy" alt="Insights with charts for spending, tasks, focus, reading, habits and mood.">
+      <figcaption><h3>Insights</h3><p class="kinds">Spending, focus, habits, mood</p><p>The trends behind your weeks: spending by month, focus and reading time, habits kept and your mood over 90 days.</p></figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="feature">
-  <div class="wrap row">
-    <div class="text">
-      <span class="tag" style="background:var(--orange)">✈ Bucket list &amp; trips</span>
-      <h2>The things you want to do, and the trips to get there.</h2>
-      <p>Keep a bucket list with countdowns to the things you're looking forward to. Turn a travel dream into a trip with dates, a budget and a packing list.</p>
-      <ul class="points" style="--dot:var(--orange)">
-        <li><span><b>Flights and hotels</b> from your email are filed under the right trip.</span></li>
-        <li><span><b>Packing reminders</b> the evening before, and a heads-up three hours before each flight.</span></li>
-        <li><span><b>Go to</b> keeps the places you want to try, on a map.</span></li>
-      </ul>
-    </div>
-    <div class="pair">
-      <div class="window"><div class="bar"><span></span><span></span><span></span></div>
-        <img src="assets/bucket.jpg" width="2880" height="1800" loading="lazy" alt="Bucket list with a trip to Lisbon, a booking found in email and dreams by category.">
-      </div>
-      <div class="window"><div class="bar"><span></span><span></span><span></span></div>
-        <img src="assets/trip.jpg" width="1640" height="1440" loading="lazy" alt="A trip with flight and hotel bookings, a budget and a packing list.">
-      </div>
-    </div>
+<section class="on-white">
+  <h2 class="big" data-blur>Small things that add up.</h2>
+  <div class="cells">
+    <div class="cell"><h3>Capture with ⌥Space</h3><p>Type “dentist thu 3pm” or “$12 lunch” anywhere and it lands in the right place. Hold the keys to say it instead.</p></div>
+    <div class="cell"><h3>Habits and streaks</h3><p>Weekly targets, streaks, and a gentle nudge in the evening if one's still open.</p></div>
+    <div class="cell"><h3>Journal check-in</h3><p>A short chat about your day becomes a journal entry, with your mood tracked over time.</p></div>
+    <div class="cell"><h3>Week in review</h3><p>What you finished, habits kept, spending and mood, plus patterns like how you feel on days you work out.</p></div>
+    <div class="cell"><h3>Documents</h3><p>Passport, ID, insurance and warranties, with a reminder before anything expires.</p></div>
+    <div class="cell"><h3>Your card</h3><p>A shareable contact card with your links and a QR code, plus a web page that's always up to date.</p></div>
+    <div class="cell"><h3>“Hey Siri, add to Joshu”</h3><p>Add things, hear what's on today, ask a question or log an expense by voice, and use Joshu in Shortcuts.</p></div>
+    <div class="cell"><h3>Desktop widgets</h3><p>Today, Habits and a countdown to the next thing you're looking forward to.</p></div>
+    <div class="cell"><h3>On all your devices</h3><p>Sign in with Google or email and your data follows you. Your keys are encrypted before they leave your Mac.</p></div>
   </div>
 </section>
 
-<div class="wrap">
-  <section class="band">
-    <span class="tag" style="background:var(--lime)">Everyday</span>
-    <h2>Small things that add up.</h2>
-    <div class="grid">
-      <div class="cell"><div class="ico" style="background:var(--lime)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
-        <h3>Capture with ⌥Space</h3><p>Type “dentist thu 3pm” or “$12 lunch” anywhere and it lands in the right place. Hold the keys to say it instead.</p></div>
-      <div class="cell"><div class="ico" style="background:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg></div>
-        <h3>Habits and streaks</h3><p>Weekly targets, streaks, and a gentle nudge in the evening if one's still open.</p></div>
-      <div class="cell"><div class="ico" style="background:var(--peach)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></div>
-        <h3>Journal check-in</h3><p>A short chat about your day becomes a journal entry, with your mood tracked over time.</p></div>
-      <div class="cell"><div class="ico" style="background:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16M8 15l4-4 3 3 5-6"/></svg></div>
-        <h3>Week in review</h3><p>What you finished, habits kept, spending and mood, plus patterns like how you feel on days you work out.</p></div>
-      <div class="cell"><div class="ico" style="background:var(--mint)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg></div>
-        <h3>Documents</h3><p>Passport, ID, insurance and warranties, with a reminder before anything expires.</p></div>
-      <div class="cell"><div class="ico" style="background:var(--purple)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4zM8 10h5M8 14h8"/></svg></div>
-        <h3>Your card</h3><p>A shareable contact card with your links and a QR code, plus a web page that's always up to date.</p></div>
-    </div>
-  </section>
-</div>
-
-<section class="more">
-  <div class="wrap">
-    <div class="head">
-      <h2>And everything else, in one app.</h2>
-      <p>Calendar, tasks, notes and insights live next to each other, so Joshu sees the whole picture.</p>
-    </div>
-    <div class="tiles">
-      <div class="tile img"><div class="t"><span class="tag" style="background:var(--cyan)">Insights</span><h3>See the trends behind your weeks</h3><p>Spending by month, focus and reading time, habits kept and your mood over 90 days.</p></div>
-        <img src="assets/insights.jpg" width="2880" height="1800" loading="lazy" alt="Insights with charts for spending, tasks, focus, reading, habits and mood."></div>
-      <div class="tile"><span class="tag" style="background:var(--lime)">Siri</span><h3>“Hey Siri, add to Joshu”</h3><p>Add things, hear what's on today, ask a question or log an expense by voice, and use Joshu in Shortcuts.</p></div>
-      <div class="tile"><span class="tag" style="background:var(--pink)">Widgets</span><h3>Your day on the desktop</h3><p>Today, Habits and a countdown to the next thing you're looking forward to.</p></div>
-      <div class="tile img"><div class="t"><span class="tag" style="background:var(--orange)">Calendar &amp; tasks</span><h3>One calendar, all your accounts</h3><p>Apple, Google, iCloud and Outlook calendars next to Joshu's own events, with tasks and Apple Reminders.</p></div>
-        <img src="assets/calendar.jpg" width="2880" height="1800" loading="lazy" alt="Month calendar with events from several calendars."></div>
-      <div class="tile"><span class="tag" style="background:var(--mint)">Sync</span><h3>On all your devices</h3><p>Sign in with Google or email and your data follows you. Your keys are encrypted before they leave your Mac.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="iphone-sec" id="iphone">
-  <div class="wrap row">
-    <div class="text">
-      <span class="tag soon">Coming soon</span>
-      <h2>Joshu for iPhone is on its way.</h2>
-      <p>The same Joshu, in your pocket. Your data, your assistant and your plan, synced with your Mac, plus things only a phone can do.</p>
+<section class="iphone on-lime" id="iphone">
+  <h2 class="big" data-blur>Joshu for iPhone is on its way.</h2>
+  <div class="cols">
+    <div>
+      <p>The same Joshu, in your pocket. Your data, your assistant and your plan, synced with your Mac, plus things only a phone can do. Download Joshu for Mac today and your data will be ready on iPhone the moment it launches.</p>
       <ul class="points">
-        <li><span><b>Everything you use on the Mac.</b> Today, Calendar, Tasks and Money, plus habits, journal, reading, trips and documents.</span></li>
-        <li><span><b>Spending that logs itself.</b> Apple Pay taps and your bank's payment texts are added to Money automatically.</span></li>
-        <li><span><b>Snap a receipt</b> with the camera and it's filed in the right category.</span></li>
-        <li><span><b>Apple Watch.</b> Your day, tasks, habits and money on your wrist, with quick add, Ask and complications.</span></li>
-        <li><span><b>Widgets and Siri</b> on your Home Screen, just like on the Mac.</span></li>
+        <li><b>Everything you use on the Mac.</b> Today, Calendar, Tasks and Money, plus habits, journal, reading, trips and documents.</li>
+        <li><b>Spending that logs itself.</b> Apple Pay taps and your bank's payment texts are added to Money automatically.</li>
+        <li><b>Snap a receipt</b> with the camera and it's filed in the right category.</li>
+        <li><b>Apple Watch.</b> Your day, tasks, habits and money on your wrist, with quick add, Ask and complications.</li>
+        <li><b>Widgets and Siri</b> on your Home Screen, just like on the Mac.</li>
       </ul>
-      <p class="fine" style="text-align:left">Download Joshu for Mac today and your data will be ready on iPhone the moment it launches.</p>
     </div>
-    <div class="devices" aria-label="Joshu on iPhone">
-      <div class="phone side left"><div class="screen"><img src="assets/phone-money.jpg" width="690" height="1500" loading="lazy" alt="Joshu for iPhone: Money with left to spend, auto-logged card payments and the money coach."></div></div>
-      <div class="phone"><div class="screen"><img src="assets/phone-today.jpg" width="690" height="1500" loading="lazy" alt="Joshu for iPhone: Today with your day summary, habits and the morning brief."></div></div>
-      <div class="phone side right"><div class="screen"><img src="assets/phone-assistant.jpg" width="690" height="1500" loading="lazy" alt="Joshu for iPhone: the assistant finding food nearby and suggesting what to wear."></div></div>
+    <div class="phones">
+      <div class="phone"><img src="assets/phone-money.jpg" width="690" height="1500" loading="lazy" alt="Joshu for iPhone: Money with left to spend, auto-logged card payments and the money coach."></div>
+      <div class="phone"><img src="assets/phone-today.jpg" width="690" height="1500" loading="lazy" alt="Joshu for iPhone: Today with your day summary, habits and the morning brief."></div>
+      <div class="phone"><img src="assets/phone-assistant.jpg" width="690" height="1500" loading="lazy" alt="Joshu for iPhone: the assistant finding food nearby and suggesting what to wear."></div>
     </div>
   </div>
 </section>
 
-<div class="wrap split" id="install">
-  <div class="panel p-install">
-    <h2>Install in a minute</h2>
-    <ol class="steps">
-      <li><span><b>Download</b> Joshu.dmg and open it.</span></li>
-      <li><span><b>Drag Joshu</b> into your Applications folder.</span></li>
-      <li><span><b>The first time you open it</b>, macOS may say it can't check Joshu, because it isn't from the App Store. Go to System Settings › Privacy &amp; Security, scroll down and click <b>Open Anyway</b>.</span></li>
-    </ol>
-    <p>After that, Joshu keeps itself up to date: a button appears in the top bar when a new version is out.</p>
-    <a class="btn primary" href="/download/Joshu.dmg" data-download>Download Joshu.dmg</a>
-    <h3 class="android-h">On Android</h3>
-    <ol class="steps">
-      <li><span><b>Download</b> Joshu.apk on your phone and open it.</span></li>
-      <li><span>Android asks to <b>allow installing apps</b> from your browser. Allow it once, then tap <b>Install</b>.</span></li>
-      <li><span><b>Sign in</b> with your Joshu account and everything from your Mac comes across.</span></li>
-    </ol>
-    <a class="btn soft" href="/download/Joshu.apk" data-android><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.64.64 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg> Download Joshu.apk</a>
-  </div>
-  <div class="panel p-privacy">
-    <h2>Yours, and private</h2>
+<section class="install" id="install">
+  <h2 class="big" data-blur><span class="w">Install</span> <svg class="glyph" aria-hidden="true"><use href="#done"/></svg> <span class="w">in</span> a minute.</h2>
+  <h3 class="os">On your Mac</h3>
+  <ol class="steps">
+    <li><div><h3>Download</h3><p>Get Joshu.dmg and open it.</p></div></li>
+    <li><div><h3>Drag</h3><p>Drop Joshu into your Applications folder.</p></div></li>
+    <li><div><h3>Open</h3><p>The first time, macOS may say it can't check Joshu, because it isn't from the App Store. Go to System Settings › Privacy &amp; Security, scroll down and click <b>Open Anyway</b>.</p></div></li>
+  </ol>
+  <div class="btns"><a class="btn primary" href="/download/Joshu.dmg" data-download>Download Joshu.dmg <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v13m0 0-6-6m6 6 6-6M4 21h16"/></svg></a></div>
+  <p class="fine" style="margin-top:16px">After that, Joshu keeps itself up to date: a button appears in the top bar when a new version is out.</p>
+  <h3 class="os">On Android</h3>
+  <ol class="steps">
+    <li><div><h3>Download</h3><p>Get Joshu.apk on your phone and open it.</p></div></li>
+    <li><div><h3>Allow</h3><p>Android asks to allow installing apps from your browser. Allow it once, then tap <b>Install</b>.</p></div></li>
+    <li><div><h3>Sign in</h3><p>Use your Joshu account and everything from your Mac comes across.</p></div></li>
+  </ol>
+  <div class="btns"><a class="btn soft" href="/download/Joshu.apk" data-android>Download Joshu.apk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v13m0 0-6-6m6 6 6-6M4 21h16"/></svg></a></div>
+</section>
+
+<section class="on-black">
+  <h2 class="big" data-blur>Yours, and private.</h2>
+  <div class="cols" style="margin-top:56px">
     <p>Joshu keeps your data on your Mac and works offline. If you turn on sync, each account can only ever see its own rows.</p>
-    <ul class="points" style="--dot:var(--mint)">
-      <li><span><b>Keys stay in the Keychain</b>, never in files.</span></li>
-      <li><span><b>End-to-end encrypted key sync</b> with your own passphrase, so the server only stores ciphertext.</span></li>
-      <li><span><b>The AI only sees what you ask about.</b> With Pro, your question and the details it needs go to the AI when you ask, and aren't used to train it.</span></li>
+    <ul class="points" style="margin-top:0">
+      <li><b>Keys stay in the Keychain</b>, never in files.</li>
+      <li><b>End-to-end encrypted key sync</b> with your own passphrase, so the server only stores ciphertext.</li>
+      <li><b>The AI only sees what you ask about.</b> With Pro, your question and the details it needs go to the AI when you ask, and aren't used to train it.</li>
     </ul>
   </div>
-</div>
+</section>
 
-<section class="wrap pricing" id="pricing">
-  <h2>Start free. Go Pro for your own AI assistant.</h2>
+<section class="on-white" id="pricing">
+  <h2 class="big" data-blur>Start free. Go Pro for your own AI.</h2>
   <div class="plans">
     <div class="plan">
       <h3>Free</h3>
       <p class="amount">$0</p>
+      <p>Free forever</p>
       <ul>
         <li>Today, tasks, calendar and reminders</li>
         <li>Habits, money, budgets and bills</li>
@@ -475,9 +226,9 @@
       </ul>
     </div>
     <div class="plan pro">
-      <h3 class="pro-h"><img src="assets/joshu-pro.png" width="30" height="30" alt="">Joshu Pro</h3>
+      <h3>Joshu Pro</h3>
       <p class="amount">$7.99<small>/month</small></p>
-      <p class="alt">or $59.99 a year (save 37%)</p>
+      <p>or $59.99 a year (save 37%)</p>
       <ul>
         <li><b>Your own AI assistant</b>, named by you: ask, plan, write and code, by voice or text</li>
         <li>Morning brief and day summary</li>
@@ -486,38 +237,15 @@
         <li>LinkedIn job alerts</li>
         <li>Unlimited email accounts</li>
       </ul>
+      <a class="btn" href="pricing/">See everything the AI can do</a>
     </div>
   </div>
-  <p class="more"><a class="btn soft" href="pricing/">See everything the AI can do →</a></p>
 </section>
-<style>
-  .pricing { padding: 72px 0 24px; text-align: center; }
-  .pricing h2 { margin-bottom: 28px; }
-  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; max-width: 760px; margin: 0 auto; text-align: left; }
-  .plan { background: var(--card, #f3f3f3); border-radius: 24px; padding: 26px; }
-  /* Pro: a ring in the orb's colours that slowly turns, with a soft glow behind it. */
-  @property --halo { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-  .plan.pro { color: #f4f4f5; position: relative; border: 3px solid transparent;
-              background: linear-gradient(#111114, #111114) padding-box,
-                          conic-gradient(from var(--halo), #c6f432, #3ddc97, #22d3ee, #8b7cf6, #f472b6, #c6f432) border-box;
-              animation: halo 6s linear infinite; }
-  .plans { isolation: isolate; }
-  .plan.pro::after { content: ""; position: absolute; inset: -8px; border-radius: 27px; z-index: -1; filter: blur(26px); opacity: .65;
-    background: conic-gradient(from var(--halo), #c6f432, #3ddc97, #22d3ee, #8b7cf6, #f472b6, #c6f432); animation: halo 6s linear infinite; }
-  @keyframes halo { to { --halo: 360deg; } }
-  @media (prefers-reduced-motion: reduce) { .plan.pro, .plan.pro::after { animation: none; } }
-  .plan h3 { margin: 0 0 6px; font-size: 20px; }
-  .pro-h { display: flex; align-items: center; gap: 10px; }
-  .pro-h img { border-radius: 8px; }
-  .plan .amount { font-size: 38px; font-weight: 800; margin: 0; }
-  .plan .amount small { font-size: 15px; font-weight: 500; opacity: .7; }
-  .plan .alt { margin: 2px 0 0; opacity: .7; font-size: 14px; }
-  .plan ul { margin: 16px 0 0; padding-left: 18px; line-height: 1.8; }
-  .pricing .more { margin: 34px 0 0; }
-</style>
 
-<section class="wrap faq" id="faq">
-  <h2>Questions</h2>
+<section class="faq" id="faq">
+  <div class="cols">
+    <h2 class="big" data-blur>Questions</h2>
+    <div>
   <details>
     <summary>Is Joshu free?</summary>
     <p>Yes. Joshu Free has everything except the AI: tasks, calendar, habits, money, reading, ideas, notes, sync across your devices and one email account. Joshu Pro ($7.99 a month or $59.99 a year) adds your own AI assistant (you give it a name), plus morning briefs, email summaries, the day summary, the money coach, LinkedIn job alerts and as many email accounts as you like.</p>
@@ -542,90 +270,29 @@
     <summary>Is there a Windows version?</summary>
     <p>Not yet. A Windows version is on the way, with your data synced from your Mac and phone.</p>
   </details>
+    </div>
+  </div>
 </section>
 
-<section class="final">
-  <div class="wrap">
-    <h2>Your whole life, in one calm place.</h2>
-    <a class="btn primary" href="/download/Joshu.dmg" data-download>
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
-      Download for Mac
-    </a>
-    <a class="btn soft" href="/download/Joshu.apk" data-android>
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.64.64 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-      Download for Android
-    </a>
-    <p class="fine"><span data-version>Free · Version 1.55.3</span> · macOS 15 or later · Apple silicon</p>
-  </div>
+<section class="final on-black">
+  <h2 aria-label="Your whole life, in one calm place, starting today."><span aria-hidden="true">YOUR WHOLE LIFE,</span><span aria-hidden="true">IN ONE CALM PLACE,</span><span aria-hidden="true">STARTING TODAY.</span></h2>
+  <div class="btns">
+      <a class="btn primary" href="/download/Joshu.dmg" data-download>Download for Mac <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v13m0 0-6-6m6 6 6-6M4 21h16"/></svg></a>
+      <a class="btn soft" href="/download/Joshu.apk" data-android>Download for Android <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 3v13m0 0-6-6m6 6 6-6M4 21h16"/></svg></a>
+    </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <a class="logo" href="#top">joshu<i></i></a>
-    <span>Your whole life, in one calm place.</span>
-    <nav>
-      <span data-version-short>v1.55.3</span>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a href="privacy/">Privacy</a>
-      <a href="terms/">Terms</a>
-    </nav>
-  </div>
+  <span class="marks"><svg class="glyph" aria-hidden="true"><use href="#sun"/></svg><svg class="glyph" aria-hidden="true"><use href="#done"/></svg><svg class="glyph" aria-hidden="true"><use href="#habits"/></svg></span>
+  <span data-version-short>v1.55.3</span>
+  <a href="pricing/">Pricing</a>
+  <a href="#faq">FAQ</a>
+  <a href="privacy/">Privacy</a>
+  <a href="terms/">Terms</a>
+  <a class="logo" href="#top">joshu.</a>
 </footer>
 
-<script>
-  // The lime dot circles the word, passing behind it on the far side (like the app's splash).
-  (() => {
-    // The assistant's orb drops in before "joshu", hops over it and lands at the end like a full stop (as in the app).
-    const dot = document.getElementById("dot"), text = document.getElementById("word-text");
-    const mark = dot.parentElement;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const landing = 1.25, length = 1.55, delay = 0.35;
-    const ease = (v) => v * v * (3 - 2 * v);
-    function pose(t, startX) {
-      if (t < 0.32) { const p = Math.max(t, 0) / 0.32; return [startX, -170 * (1 - p * p), 1, 1, 0]; }
-      if (t < 0.42) { const k = Math.sin((t - 0.32) / 0.1 * Math.PI); return [startX, 0, 1 + 0.22 * k, 1 - 0.25 * k, 0]; }
-      if (t < landing) {
-        const p = (t - 0.42) / (landing - 0.42), st = 0.12 * Math.sin(p * Math.PI);
-        return [startX * (1 - ease(p)), -160 * 4 * p * (1 - p), 1 - st, 1 + st, 360 * ease(p)];
-      }
-      if (t < landing + 0.12) { const k = Math.sin((t - landing) / 0.12 * Math.PI); return [0, 0, 1 + 0.28 * k, 1 - 0.3 * k, 360]; }
-      if (t < length) { const p = (t - landing - 0.12) / (length - landing - 0.12); return [0, -16 * 4 * p * (1 - p), 1, 1, 360]; }
-      return [0, 0, 1, 1, 360];
-    }
-    const t0 = performance.now();
-    function frame(now) {
-      const m = mark.getBoundingClientRect(), r = text.getBoundingClientRect();
-      const size = parseFloat(getComputedStyle(text).fontSize);
-      // Resting place: just after the "u", sitting on the baseline.
-      const restX = r.right + 6 + 15 - (m.left + m.width / 2);
-      const restY = r.top + size * 0.86 - 15 - (m.top + m.height / 2);
-      const startX = r.left - 26 - (m.left + m.width / 2) - restX;
-      const t = still ? length : (now - t0) / 1000 - delay;
-      const [x, y, sx, sy, spin] = pose(t, startX);
-      dot.style.opacity = t < 0 ? 0 : 1;
-      dot.style.transform = `translate(${restX + x}px, ${restY + y}px) rotate(${spin}deg) scale(${sx}, ${sy})`;
-      if (!still && t < length + 0.1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-    addEventListener("resize", () => requestAnimationFrame(frame));
-  })();
-
-  // Border under the nav once you scroll.
-  const nav = document.getElementById("nav");
-  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
-
-  // On an Android phone the Android download comes first.
-  if (/Android/i.test(navigator.userAgent)) {
-    document.querySelectorAll("[data-android]").forEach((a) => {
-      a.classList.replace("soft", "primary");
-      const mac = a.parentElement.querySelector("[data-download]");
-      if (mac) { mac.classList.replace("primary", "soft"); a.parentElement.insertBefore(a, mac); }
-    });
-    document.querySelectorAll("nav [data-download]").forEach((a) => { a.href = "/download/Joshu.apk"; });
-  }
-
-  // The version is stamped in by scripts/release.sh.
-</script>
+<!-- The version is stamped in by scripts/release.sh. -->
+<script src="assets/site.js"></script>
 </body>
 </html>
